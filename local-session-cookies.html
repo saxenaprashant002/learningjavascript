@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local, Session and Cookies Storage</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <td>&nbsp;</td>
+            <td>localStorage</td>
+            <td>sessionStorage</td>
+            <td>Cookie</td>
+        </tr>
+        <tr>
+            <td>Capacity</td>
+            <td>~5–10 MB per origin</td>
+            <td>~5–10 MB per origin</td>
+            <td>~4 KB per cookie</td>
+        </tr>
+        <tr>
+            <td>Lifetime</td>
+            <td>Until explicitly cleared</td>
+            <td>Until the tab closes</td>
+            <td>Until Expires/Max-Age; session cookie if neither is set</td>
+        </tr>
+        <tr>
+            <td>Scope</td>
+            <td>Origin, shared across all tabs</td>
+            <td>Origin + single tab</td>
+            <td>Domain + path (can cover subdomains)</td>
+        </tr>
+        <tr>
+            <td>Sent to server</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Yes, automatically with every matching request</td>
+        </tr>
+        <tr>
+            <td>Accessible from</td>
+            <td>JS only</td>
+            <td>JS only</td>
+            <td>JS and server (unless HttpOnly, which makes it server-only)</td>
+        </tr>
+        <tr>
+            <td>API</td>
+            <td>Sync, string key/value</td>
+            <td>Sync, string key/value</td>
+            <td>document.cookie string, or cookieStore (async)</td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Throttling</title>
+</head>
+<body>
+    <h1>Throttling is a performance optimization technique in JavaScript that limits the execution of a function to at most once per specified time interval.
+        <br/>
+        No matter how many times a user triggers an event (e.g., clicking a button 100 times in 2 seconds), a throttled function will execute at a controlled, steady cadence.
+    </h1>
+    <script>
+        function throttle(func, limit) {
+  let inThrottle;
+  
+  return function(...args) {
+    const context = this;
+    
+    if (!inThrottle) {
+      // Execute the function immediately (Leading edge)
+      func.apply(context, args);
+      inThrottle = true;
+      
+      // Block further executions until the limit timer expires
+      setTimeout(() => {
+        inThrottle = false;
+      }, limit);
+    }
+  };
+}
+
+// Example Usage:
+const handleScroll = () => {
+  console.log('Scroll event executed at:', new Date().toLocaleTimeString());
+};
+
+// Limits execution to once every 1000ms (1 second)
+const throttledScroll = throttle(handleScroll, 1000);
+
+window.addEventListener('scroll', throttledScroll);
+
+    </script>
+</body>
+</html>

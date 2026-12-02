@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies</title>
+</head>
+<body>
+    <h1>In JavaScript, you manage browser cookies using the document.cookie property. Cookies are stored as small text strings in key=value pairs and are primarily used to remember user information across pages.</h1>
+    <p>Unlike modern storage APIs (like LocalStorage), cookies have a 4KB size limit and are automatically sent to the server with every HTTP request.</p>
+    <h2>Cookie Attributes Quick Reference</h2>
+    <p><b>expires: </b>Sets an exact UTC date/time for when the cookie is deleted.</p>
+    <p><b>max-age: </b>Sets the cookie lifetime in seconds relative to the current time.</p>
+    <p><b>path: </b>Restricts the cookie access to a specific web directory (use / for site-wide).</p>
+    <p><b>secure: </b>Forces the browser to only transmit the cookie over secure HTTPS connections.</p>
+    <p><b>SameSite: </b>Controls whether cookies are sent with cross-site requests (values: Strict, Lax, or None).</p>
+    <script>
+        // Session cookie (deletes when the browser closes)
+        document.cookie = "username=JohnDoe";
+
+        // Persistent cookie (lasts until the expiration date)
+        document.cookie = "theme=dark; expires=Fri, 31 Dec 2027 23:59:59 GMT; path=/";
+
+    </script>
+</body>
+</html>

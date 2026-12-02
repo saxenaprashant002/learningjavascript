@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Delegation?</title>
+</head>
+<body>
+    <h1>What is Event Delegation?</h1>
+    <ul>
+        <li>Technique to stop event propagation</li>
+        <li>Attaching event listeners directly to each child element</li>
+        <li>Using a single event listener on a parent to handle child events</li>
+        <li>A method to delay event execution</li>
+    </ul>
+    <div id="customiui-element"></div>
+    <script>
+
+        const customui = document.getElementById('customiui-element');
+
+        for(var i = 1; i < 10; i++){
+            const newelement = document.createElement('li');
+            newelement.textContent = "This is Line" + i;
+            newelement.addEventListener('click', () =>{
+                console.log("responce");
+            });
+
+            customui.appendChild(newelement);
+        }
+    </script>
+</body>
+</html>

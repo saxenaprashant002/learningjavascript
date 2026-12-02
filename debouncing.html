@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debouncing</title>
+</head>
+<body>
+    <h1>Debouncing in JavaScript is an optimization technique used to limit the rate at which a function is executed. It ensures that a specific task is delayed until a certain amount of time has passed since the last time the event was triggered. This prevents resource-intensive operations—like API calls or heavy DOM rendering—from running repeatedly during rapid user interactions</h1>
+    <br/>
+    <h2>Example:</h2>
+    <p>Imagine an automatic elevator door. When a passenger walks in, the door prepares to close after a 5-second delay. However, if another person enters after 3 seconds, the elevator resets the timer and waits another full 5 seconds. The door will only close when there has been a continuous 5-second period of complete silence.<br/>
+    In code, debouncing works the exact same way. Every new event trigger cancels the pending execution timer and schedules a brand new one.
+    </p>
+    <h3>Working of Debouncing</h3>
+    <ul>
+        <li>Debouncing starts working when an event is triggered.</li>
+        <li>The function does not execute immediately; it waits for a specified delay.</li>
+        <li>If the event triggers again before the delay ends, the previous call is canceled.</li>
+        <li>The timer resets with each new event trigger.</li>
+        <li>The function executes only after the events stop for the defined period.</li>
+    </ul>
+<script>
+    // function debounce(func, delay) {
+    //     let timeoutId;
+
+    //     return function(...args){
+    //         clearTimeout(timeoutId);
+
+    //         timeoutId = setTimeout(() => {
+    //             func.apply(this.agrs);
+
+    //         }, delay);
+    //     };
+    // }
+
+    function debounce(fn, delay = 300) {
+        let timer;
+        return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), delay);
+        };
+    }
+
+    //Search input
+    const search = debounce((query) => {
+    fetch(`/api/search?q=${encodeURIComponent(query)}`)
+        .then((r) => r.json())
+        .then(console.log);
+    }, 400);
+
+    input.addEventListener('input', (e) => search(e.target.value));
+
+    //With Cancel and leading options
+    function debounce(fn, delay = 300, { leading = false } = {}) {
+    let timer;
+    function debounced(...args) {
+        const callNow = leading && !timer;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+        timer = null;
+        if (!leading) fn.apply(this, args);
+        }, delay);
+        if (callNow) fn.apply(this, args);
+    }
+    debounced.cancel = () => { clearTimeout(timer); timer = null; };
+    return debounced;
+    }
+    // leading: true fires immediately, then ignores calls until quiet (good for button clicks)
+    const save = debounce(saveForm, 1000, { leading: true });
+</script>
+</body>
+</html>

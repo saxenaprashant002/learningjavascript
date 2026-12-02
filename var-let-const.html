@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Var | Let | Const</title>
+</head>
+<body>
+    <script>
+        
+        //example between Var | Let | Const
+
+        //C and C++ define the data type
+
+        //int number = '22'; 
+        // Strongly type language you could not change if you define the datatype
+
+        //Naming Convention in JavaScript
+        //Wrong Convention
+            //user name //Space not Allow
+            //1username // starting number not allow
+            //user-name //hiphen not allow
+
+        //Right Convention
+            //username
+            //username1
+            //$username
+            //user_name
+            //UserName
+            //userName
+
+
+        
+
+        var name_a = "Prashant";
+        let name_b = "Prashant";
+        const name_c = "Prashant";
+        //JavaScript is loosely type language
+
+        //example one
+        console.log(name);
+        var name = "Prashant Saxena";
+
+        //example two
+        name = "Harsh Gupta";
+        function namef(){
+
+            var firstname = "Prashant";
+            console.log(firstname);
+
+        }
+        namef();
+
+        //example three
+        var $age = 22;
+        //age = "Age of Prashant"
+        console.log($age);
+
+
+        //example four
+        //Var if Golabal Scope object you can call everywhere
+        if(true){
+            var ageif = 222;
+        }
+        console.log(ageif);
+
+        //example five
+        //Let is Local Scope (Block Scope {this is a block}) Object you can access inside it
+        if(true){
+            let agelet = 32;
+            console.log(agelet);
+        }
+        
+        let ageex = 34;
+        ageex = 35.6; 
+        // you change change the define value but it is not a good way to redefine the value
+        console.log(ageex);
+
+        //exanple six
+        const ageconst = 36;
+        console.log(ageconst);
+
+        if(true){
+            const agecons = 35;
+            console.log(ageconst);
+        }
+        //you cannot change the value if you define into the const varaible and const is also been block scope object
+            
+        
+    </script>
+</body>
+</html>

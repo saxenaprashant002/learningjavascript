@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIFE (Immediately Invoked Function Expressions)</title>
+</head>
+<body>
+    <h1>An IIFE (Immediately Invoked Function Expression) is an idiom in which a JavaScript function runs as soon as it is defined. It is also known as a self-executing anonymous function.</h1>
+
+    <script>
+        //standard IIFE
+        (function (){
+            //statements...
+        })();
+
+        //arrow function variant
+        (() => {
+            //statements...
+        })();
+
+        //async IIFE
+        (async () =>{
+            //statements...
+        })();
+
+
+        (function(){
+            var localvar ="This is a local varaible"
+            console.log(localvar);
+        })();
+
+        var localvartwo = (function(){
+            var x = 20;
+            var y = 20;
+            var c = x + y;
+            console.log("Total value of X and Y is",  c);
+        })();
+
+        var counter = (function(){
+            var count = 0;
+            return {
+                increment: function(){
+                    count++;
+                },
+                decrement: function(){
+                    count--;
+                },
+                getcount: function(){
+                    return count;
+                }
+            };
+        })();
+        counter.increment();
+        counter.increment();
+        counter.increment();
+
+        console.log(counter.getcount());
+    </script>
+</body>
+</html>

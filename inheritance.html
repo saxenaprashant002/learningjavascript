@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Prototypal inheritance: Prototypal inheritance is the core mechanism in JavaScript that allows objects to inherit properties and methods from other objects.</h1>
+    <ul>
+        <li>When you access a property or method on an object, JavaScript first checks the object itself</li>
+        <li>If the property or method isn’t found, it moves up the prototype chain until it finds the property or reaches the end of the chain (null).</li>
+    </ul>
+    <script>
+
+        //example one
+        const parentfun = {
+                greet : function(){
+                    console.log("Hello from the parent object");
+                }
+        }
+        const childfun = Object.create(parentfun);
+        childfun.message = function(){
+            console.log("Hi This is child object");
+        };
+
+        console.log(childfun.greet());
+        console.log(childfun.message());
+
+        //example two
+        // Parent object constructor
+        function animal(name){
+            this.name = name;
+        }
+
+        // Add a method to the parent object's prototype.
+        animal.prototype.makesound = function(){
+            console.log('The ' + this.constructor.name +  ' make a sound');
+        }
+
+        //child object constructer
+        function dog(name){
+            animal.call(this, name); //call the parent constructer
+        }
+
+        //Set the child object's prototype to be the parent's prototype
+        Object.setPrototypeOf(dog.prototype, animal.prototype);
+
+        //Add a method to the child object's prototype
+        dog.prototype.bark = function(){
+            console.log('Woof!');
+        }
+
+        //Create a new instance of dog
+        const bolt = new dog('Bolt');
+
+        // Call methods on the child object.
+        console.log(bolt.name); // "Bolt"
+        bolt.makesound(); // "The Dog makes a sound."
+        bolt.bark(); // "Woof!"
+
+        // example three
+        let animals = {
+            animaleats: true,
+        };
+        let petdog = {
+            dogjump: true,
+        };
+        petdog.__proto__ = animals;
+        console.log(petdog.animaleats);
+        console.log(petdog.dogjump);
+    </script>
+</body>
+</html>

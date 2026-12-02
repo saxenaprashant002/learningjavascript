@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debouncing vs Throttling</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <td>Metric / Behavior</td>
+            <td>Debouncing</td>
+            <td>Throttling</td>
+        </tr>
+        <tr>
+            <td>Core Concept</td>
+            <td>Executes after a period of absolute quiet.</td>
+            <td>Executes at a fixed, controlled interval.</td>
+        </tr>
+        <tr>
+            <td>Reset Behavior</td>
+            <td>Resets the timer with every single trigger.</td>
+            <td>Ignores triggers until the current interval completes.</td>
+        </tr>
+        <tr>
+            <td>Execution Count</td>
+            <td>Groups many noisy triggers into a single invocation.</td>
+            <td>Spreads execution evenly over a prolonged period.</td>
+        </tr>
+        <tr>
+            <td>Best Use Case</td>
+            <td>Search bars, auto-save forms, window resizing.</td>
+            <td>Infinite scrolling, game loops, tracking page scroll.</td>
+        </tr>
+    </table>
+    <br/>
+    <h2>Common Use Cases</h2>
+    <ul>
+        <li>Search Autocomplete: Waiting until a user stops typing before querying the database.</li>
+        <li>Window Resize Adjustments: Modifying a dashboard layout only after the user finishes resizing their browser window.</li>
+        <li>Form Validation / Auto-Save: Saving draft text to a cloud server a few seconds after the user stops typing.</li>
+        <li>Double-Click Prevention: Blocking a "Submit Payment" button from executing twice if a user rapidly spams it.</li>
+    </ul>
+</body>
+</html>

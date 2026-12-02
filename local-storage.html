@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage</title>
+</head>
+<body>
+    <h1>Local Storage: localStorage is a Web Storage API feature in JavaScript that lets websites save key-value pairs directly in a user's browser.</h1>
+    <p><b>No Expiration:</b> Data stays saved even after you close or reopen the browser.</p>
+    <p><b>String Format:</b> Data is saved as text (UTF-16 strings). Objects or arrays must be converted using JSON.stringify() before saving and JSON.parse() when reading.</p>
+    <p><b>Storage Limit:</b> Each website (origin) gets about 5 MB to 10 MB of space.</p>
+    <p><b>Same-Origin Policy:</b> Data is isolated per website. A site on http cannot read data saved by the same site on https</p>
+    
+    <h2>Common Methods</h2>
+    <p><i>localStorage.setItem(key, value)</i> Save a new item or update an old one.</p>
+    <p><i>localStorage.getItem(key)</i> Reads the value for a specific key.</p>
+    <p><i>localStorage.removeItem(key)</i>  Deletes one specific key-value pair.</p>
+    <p><i>localStorage.clear()</i>  Deletes all data saved for that domain.</p>
+
+    <script>
+        //Save Data
+        //localStorage.setItem("name", "Prashant Saxena");
+
+        //Read Data
+        //let userlocal = localStorage.getItem(name);
+        //console.log(userlocal); 
+
+        //Remove Data
+        // let removedata = localStorage.clear(name);
+        // console.log(removedata);
+
+    </script>
+
+    <h2>Example:</h2>
+    <h2>Working with localStorage</h2>
+    <label>Enter Key:</label>
+    <input type="text" id="key">
+    <br><br>
+    <label>Enter Value:</label>
+    <input type="text" id="values">
+    <br><br>
+    <button id="setBtn">Set Item</button>
+    <button id="getBtn">Get Item</button>
+    <button id="removeBtn">Remove Item</button>
+    <p id="result"></p>
+
+    <script>
+        const keyinput  = document.getElementById("key");
+        const valueinput = document.getElementById("values");
+        const resultinput = document.getElementById("result");
+
+        document.getElementById("setBtn").addEventListener("click", () => {
+            localStorage.setItem(
+                keyinput.value,
+                valueinput.value
+            );
+
+            result.textContent = "Item stored successfully.";
+        });
+        document.getElementById("getBtn").addEventListener("click", () =>{
+            //console.log("Get Item");
+            const value = localStorage.getItem(keyinput.value);
+            result.textContent = value ?? "No item found.";
+        });
+        document.getElementById("removeBtn").addEventListener("click", () =>{
+            //console.log("Remove Item");
+            localStorage.removeItem(keyinput.value);
+            result.textContent = "Item removed successfully.";
+        });
+    </script>
+</body>
+</html>

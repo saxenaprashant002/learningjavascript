@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Storage</title>
+</head>
+<body>
+    <h1> is a Web Storage API that allows you to store temporary key-value pairs directly inside a user's web browser. Unlike localStorage, which keeps data indefinitely, data stored in sessionStorage is isolated to a specific browser tab and is completely wiped out as soon as that tab or window is closed.</h1>
+    <h2>The sessionStorage object provides straightforward methods to manage your data:</h2>
+    <p>Save data: sessionStorage.setItem('key', 'value');</p>
+    <p>Read data: let data = sessionStorage.getItem('key');</p>
+    <p>Delete a specific item: sessionStorage.removeItem('key');</p>
+    <p>Clear everything: sessionStorage.clear();</p>
+    <p>Check the total items: console.log(sessionStorage.length);</p>
+    <br/>
+    <h3>Handling Complex Data (Objects & Arrays)</h3>
+    <p>sessionStorage only accepts values as strings. If you attempt to pass a raw JavaScript object, it will break and save as the unhelpful string "[object Object]".</p>
+    <br/>
+    <h4>Crucial Behaviors & Limitations</h4>
+    <p>Tab Isolation: If a user opens the exact same URL in two different tabs, each tab gets its own separate, distinct sessionStorage instance.</p>
+    <p>Survival Rate: The data safely survives page reloads, refreshes, and browser-initiated crashes/restores.</p>
+    <p>Capacity Limit: You can typically store up to 5 MB of data per domain origin.</p>
+    <p>Security Risk: Because the data is stored in plain text and is accessible via any JavaScript executing within the domain, never store highly sensitive data (like passwords, credit card numbers, or long-lived master tokens) here.</p>
+
+    <script>
+        const userProfile = { name: "Alex", role: "Admin" };
+
+        // 1. Convert to string and save
+        sessionStorage.setItem("user", JSON.stringify(userProfile));
+
+        // 2. Retrieve and convert back into an object
+        const storedUser = JSON.parse(sessionStorage.getItem("user"));
+        console.log(storedUser.name); // Output: Alex
+    </script>
+</body>
+</html>

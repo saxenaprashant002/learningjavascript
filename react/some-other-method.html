@@ -1,0 +1,42 @@
+<h1>SSR, SSG, CSR, ISR and other rendering methods in React.js</h1>
+
+<p>When learning React.js and Next.js, you will often hear terms like SSR, SSG, CSR and ISR. These describe where and when a web</p> page's HTML is generated.
+
+<p>Since you are learning Next.js, understanding these concepts is important for senior frontend developer interviews.</p>
+
+<h2>1. The four main rendering methods</h2>
+
+<p><b>CSR — Client-Side Rendering</b></p>
+<p>The browser generates the page using JavaScript.</p>
+<p>Example: A React dashboard that loads data after the page opens.</p>
+<p>How these methods work - Imagine you open an e-commerce website.</p>
+<p>Browser requests the page -> Server sends HTML and JavaScript ->  Browser executes JavaScript and renders the UI</p>
+
+<p><b>SSR — Server-Side Rendering</b></p>
+<p>The server generates HTML for each request.</p>
+<p>Example: A product page showing the latest price and availability.</p>
+<p>Browser requests the page -> Server fetches data and generates HTML -> Browser displays HTML and hydrates React</p>
+
+<p><b>SSG — Static Site Generation</b></p>
+<p>HTML is generated at build time and served as a static page.</p>
+<p>Example: A blog article or company About page.</p>
+
+<p><b>ISR — Incremental Static Regeneration</b></p>
+<p>A static page is regenerated periodically or when revalidated.</p>
+<p>Example: An e-commerce page that updates product information without rebuilding the entire website.</p>
+
+<h2>Other important terms</h2>
+<p><b>SPA</b> - Single Page Application — navigation happens without a full page reload.</p>
+<p><b>Hydration</b> - React attaches event handlers and makes server-rendered HTML interactive.</p>
+<p><b>RSC</b> - React Server Components — components that render on the server and can reduce client-side JavaScript.</p>
+<p><b>PPR</b> - Partial Prerendering — combines a static page shell with dynamically rendered content.</p>
+<p><b>Streaming</b> - Sends rendered HTML to the browser in chunks instead of waiting for the entire page.</p>
+
+<h2>Which one should you use?</h2>
+<p>Admin dashboard with frequent interactions - <b>CSR</b></p>
+<p>SEO-friendly product pages - <b>SSR or SSG</b></p>
+<p>Blog or documentation website - <b>SSG</b></p>
+<p>Frequently updated product catalog - <b>ISR</b></p>
+<p>Personalized account page - <b>SSR or CSR</b></p>
+
+<p><b>Interview tip: If an interviewer asks the difference between SSR and SSG, explain that SSR generates HTML for each request, while SSG generates HTML at build time. Both can provide HTML before client-side JavaScript executes, but their data freshness and server workload differ.</b></p>

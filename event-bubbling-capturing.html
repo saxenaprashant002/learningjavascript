@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Bubbling, Capturing</title>
+    <style>
+        div {
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        h2 {
+            color: black;
+        }
+        #grandparent {
+            background-color: green;
+            width: 300px;
+            height: 300px;
+        }
+        #parent {
+            background-color: blue;
+            width: 200px;
+            height: 200px;
+        }
+        #child {
+            background-color: red;
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Event Bubbling, Capturing</h1>
+    <p>Event bubbling and event capturing are the two phases of DOM (Document Object Model) event propagation in JavaScript that describe the order in which event listeners trigger when nested elements share events.</p>
+    <h2>Controlling propagation</h2>
+    <ul>
+        <li><b>e.stopPropagation()</b> stops the event from moving to the next element, but other listeners on the current element still run.
+        </li>
+        <li><b>e.stopImmediatePropagation()</b> also stops the remaining listeners on the current element.
+        </li>
+        <li><b>e.preventDefault()</b> cancels the default browser action (link navigation, form submit). It has nothing to do with propagation.
+        </li>
+        <li><b>e.target</b> is the element where the event originated, while e.currentTarget is the element whose listener is currently running.
+        </li>
+        <li><b>e.eventPhase</b> returns 1 for capture, 2 for target, and 3 for bubble.
+</li>
+    </ul>
+    <div>
+        <div id="grandparent">GrandParent
+            <div id="parent">Parent
+                <div id="child">Child</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const grandparent = document.getElementById("grandparent");
+        const parent = document.getElementById("parent");
+        const child = document.getElementById("child");
+        //const mainbody = document.getElementsByTagName(body);
+
+        // grandparent.addEventListener("click", (e) => {
+        //     console.log("grandparent");
+        // }, {capture : true}); 
+        // parent.addEventListener("click", (e) => {
+        //     console.log("parent");
+        // }, {capture: true});
+        // child.addEventListener("click", (e) =>{
+        //     console.log("child");
+        // },{capture: true});
+
+        
+        grandparent.addEventListener("click", (e) => {
+            //e.stopPropagation();
+            console.log("grandparent");
+        });
+        parent.addEventListener("click", (e) =>{
+            e.stopPropagation();
+            console.log("parent");
+        });
+        child.addEventListener("click", (e) => {
+            //e.stopPropagation();
+            console.log("child");
+
+        });
+        // mainbody.addEventListener("click", (e) => {
+        //     console.log("body");
+        // });
+
+    </script>
+</body>
+</html>
