@@ -1,0 +1,203 @@
+<h1>WCAG (Web Content Accessibility Guidelines), Accessibility Standards</h1>
+<p>Web accessibility means designing and developing websites and applications that people with disabilities can use effectively, including people with visual, hearing, motor, and cognitive disabilities.</p>
+
+<h2>1. What are accessibility standards?</h2>
+<p>Accessibility standards provide guidelines for making websites usable by everyone.</p>
+<p>The most important standard is WCAG (Web Content Accessibility Guidelines), published by the World Wide Web Consortium (W3C).</p>
+
+<p>WCAG is based on four principles known as POUR:</p>
+<ul>
+    <li>
+        <b>P — Perceivable</b>
+        <p>Users must be able to perceive the information.</p>
+        <p><i>Example: Provide alternative text for meaningful images.</i></p>
+    </li>
+    <li>
+        <b>O — Operable</b>
+        <p>Users must be able to operate the interface.</p>
+        <p><i>Example: Support keyboard navigation without requiring a mouse.</i></p>
+    </li>
+    <li>
+        <b>U — Understandable</b>
+        <p>Users must be able to understand the content and interface.</p>
+        <p><i>Example: Use clear labels and helpful form error messages.</i></p>
+    </li>
+    <li>
+        <b>R — Robust</b>
+        <p>Content must work reliably with assistive technologies.</p>
+        <p>Example: Use semantic HTML that works with screen readers.</p>
+    </li>
+</ul>
+
+<h2>2. WCAG conformance levels</h2>
+<table>
+    <tr>
+        <td>Level</td>
+        <td>Meaning</td>
+    </tr>
+    <tr>
+        <td>A</td>
+        <td>Minimum accessibility requirements</td>
+    </tr>
+    <tr>
+        <td>AA</td>
+        <td>Common target for accessibility compliance</td>
+    </tr>
+    <tr>
+        <td>AAA</td>
+        <td>Highest level, with more stringent requirements</td>
+    </tr>
+</table>
+
+<h2>What is keyboard accessibility?</h2>
+<p>Keyboard accessibility means users can operate all interactive elements without a mouse</p>
+<p>Important keyboard interactions include:</p>
+<ul>
+    <li>Tab: Move focus forward.</li>
+    <li>Shift + Tab: Move focus backward.</li>
+    <li>Enter or Space: Activate buttons and links, depending on the element.</li>
+    <li>Escape: Close dialogs and menus when supported.</li>
+</ul>
+
+<h2>What is the difference between WCAG and WAI-ARIA?</h2>
+<p>WCAG defines accessibility requirements and success criteria.</p>
+<p>- WAI-ARIA provides attributes that communicate additional information about UI elements to assistive technologies.</p>
+
+    <button aria-label="Close dialog">
+  <span aria-hidden="true">×</span>
+</button>
+
+<h2>What is keyboard accessibility?</h2>
+<p>Keyboard accessibility means users can operate all interactive elements without a mouse.</p>
+<p>Important keyboard interactions include:</p>
+<ul>
+    <li>Tab: Move focus forward.</li>
+    <li>Shift + Tab: Move focus backward.</li>
+    <li>Enter or Space: Activate buttons and links, depending on the element.</li>
+    <li>Escape: Close dialogs and menus when supported.</li>
+</ul>
+
+<h2>What is the difference between aria-label and aria-labelledby?</h2>
+<p>Both provide an accessible name for an element.</p>
+<p>aria-label provides the name directly:</p>
+<button aria-label="Search">
+  <svg aria-hidden="true"></svg>
+</button>
+<p>aria-labelledby references another element that contains the name:</p>
+<h2 id="dialog-title">Delete account</h2>
+
+<div role="dialog" aria-labelledby="dialog-title">
+  Are you sure you want to delete your account?
+</div>
+
+<h2>What is semantic HTML, and why is it important?</h2>
+<p>Using elements such as button, nav, and main according to their meaning. It helps browsers and screen readers understand the page.</p>
+
+<h2>Benefits of Accessibility Standards</h2>
+<p>Better user experience, Wider audience, Better SEO, Legal and compliance benefits, Easier maintenance, Better performance across devices</p>
+
+<p>"Accessibility standards help us build inclusive, user-friendly applications that can be used by people with different abilities. They improve usability, support keyboard navigation and screen readers, expand our user base, and help organizations meet accessibility requirements. As a Senior Frontend Developer, I follow WCAG guidelines, use semantic HTML, implement proper ARIA attributes, and ensure that our applications are accessible and maintainable."</p>
+
+
+<h2>Common ARIA attributes</h2>
+
+<table border="1">
+  <tr>
+    <td><code>aria-label</code></td>
+    <td>Gives an element an accessible name</td>
+    <td><code>&lt;button aria-label="Close"&gt;×&lt;/button&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-labelledby</code></td>
+    <td>Uses another element’s text as its name</td>
+    <td><code>&lt;h2 id="title"&gt;Settings&lt;/h2&gt;&lt;section aria-labelledby="title"&gt;…&lt;/section&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-describedby</code></td>
+    <td>Points to extra help or description</td>
+    <td><code>&lt;input aria-describedby="email-help"&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-hidden</code></td>
+    <td>Hides content from assistive technology</td>
+    <td><code>&lt;span aria-hidden="true"&gt;★&lt;/span&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-expanded</code></td>
+    <td>Indicates whether a control is expanded</td>
+    <td><code>&lt;button aria-expanded="false"&gt;Menu&lt;/button&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-controls</code></td>
+    <td>Identifies the element a control affects</td>
+    <td><code>&lt;button aria-controls="menu"&gt;Menu&lt;/button&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-live</code></td>
+    <td>Announces dynamic updates</td>
+    <td><code>&lt;div aria-live="polite"&gt;Saved&lt;/div&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-current</code></td>
+    <td>Marks the current item in a set</td>
+    <td><code>&lt;a aria-current="page"&gt;Home&lt;/a&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-pressed</code></td>
+    <td>Indicates a toggle button’s state</td>
+    <td><code>&lt;button aria-pressed="true"&gt;Mute&lt;/button&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-invalid</code></td>
+    <td>Indicates an invalid form value</td>
+    <td><code>&lt;input aria-invalid="true"&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>aria-required</code></td>
+    <td>Indicates a required field</td>
+    <td><code>&lt;input aria-required="true"&gt;</code></td>
+  </tr>
+</table>
+<br/>
+<table border="1">
+  <tr>
+    <td><code>role="button"</code></td>
+    <td>Identifies a custom button</td>
+    <td><code>&lt;div role="button" tabindex="0"&gt;Submit&lt;/div&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>role="dialog"</code></td>
+    <td>Identifies a dialog or modal</td>
+    <td><code>&lt;div role="dialog" aria-labelledby="dialog-title"&gt;…&lt;/div&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>role="alert"</code></td>
+    <td>Announces important, time-sensitive messages</td>
+    <td><code>&lt;div role="alert"&gt;Payment failed&lt;/div&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>role="status"</code></td>
+    <td>Announces non-urgent status updates</td>
+    <td><code>&lt;div role="status"&gt;Saved successfully&lt;/div&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>role="navigation"</code></td>
+    <td>Identifies a navigation region</td>
+    <td><code>&lt;div role="navigation" aria-label="Main"&gt;…&lt;/div&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>role="tab"</code> / <code>role="tablist"</code> / <code>role="tabpanel"</code></td>
+    <td>Identifies tab interface parts</td>
+    <td><code>&lt;div role="tablist"&gt;…&lt;button role="tab"&gt;Details&lt;/button&gt;…&lt;/div&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>role="checkbox"</code></td>
+    <td>Identifies a custom checkbox</td>
+    <td><code>&lt;div role="checkbox" aria-checked="false" tabindex="0"&gt;Subscribe&lt;/div&gt;</code></td>
+  </tr>
+  <tr>
+    <td><code>role="progressbar"</code></td>
+    <td>Identifies progress information</td>
+    <td><code>&lt;div role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"&gt;&lt;/div&gt;</code></td>
+  </tr>
+</table>
