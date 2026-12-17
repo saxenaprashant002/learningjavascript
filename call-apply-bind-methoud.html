@@ -9,27 +9,27 @@
     <h1><b>Call:</b> TUse call() when you want to execute a function immediately and know exactly what arguments to pass.</h1>
     <h1><b>Apply:</b>Use apply() when you want to execute a function immediately, but your arguments are already stored in an array or you are handling a dynamic number of arguments.</h1>
     <h1><b>Bind:</b>Use bind() when dealing with asynchronous code, event listeners, or callbacks (like setTimeout) where you need a function to remember its original object context when it runs later.</h1>
-    <script>
-        // let name_a = {
-        //     firstname: "Prashant",
-        //     lastname: "Saxena"
-        // }
-        // let printname = function(city, state, country){
-        //     console.log("FirstName: " + this.firstname + ",", " LastName: " + this.lastname + ","," City: " + city + ","," State: " + state + ","," Country: " + country);
-        // }
-        // printname.call(name_a, "Greater Noida West", "UttarPradesh", "India");
+    <pre><code>
+        let name_a = {
+            firstname: "Prashant",
+            lastname: "Saxena"
+        }
+        let printname = function(city, state, country){
+            console.log("FirstName: " + this.firstname + ",", " LastName: " + this.lastname + ","," City: " + city + ","," State: " + state + ","," Country: " + country);
+        }
+        printname.call(name_a, "Greater Noida West", "UttarPradesh", "India");
 
-        // let name_b = {
-        //     firstname: "Sachin",
-        //     lastname: "Tendulkar"
-        // }
-        // printname.apply(name_b, ["Mumbai", "Maharashtra", "India"]);
+        let name_b = {
+            firstname: "Sachin",
+            lastname: "Tendulkar"
+        }
+        printname.apply(name_b, ["Mumbai", "Maharashtra", "India"]);
 
-        // let bindmethod = printname.bind(name_a, "Greater Noida West", "UttarPradesh", "India");
-        // //console.log(bindmethod);
-        // bindmethod();
+        let bindmethod = printname.bind(name_a, "Greater Noida West", "UttarPradesh", "India");
+        //console.log(bindmethod);
+        bindmethod();
 
-
+        
         let name_c = {
             firstname: "Harsh",
             lastname: "Gupta"
@@ -51,6 +51,7 @@
 
         let printmyname_2 = showname.bindname(name, "Aligarh", "Uttarpradesh", "India")
         printmyname_2();
-    </script>
+        </code></pre>
+    
 </body>
 </html>

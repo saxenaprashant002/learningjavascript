@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hosting in JS</title>
+</head>
+<body>
+        <h1>What is hoisting in JavaScript?</h1>
+        <p>Hoisting is JavaScript's behavior of processing declarations before executing the code. Variables and functions behave differently depending on how they are declared.</p>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Hoisting Comparison</title>
+
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>JavaScript: var vs let vs const</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>var</th>
+                <th>let</th>
+                <th>const</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Hoisted</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+            </tr>
+
+            <tr>
+                <td>Default Value</td>
+                <td>undefined</td>
+                <td>Uninitialized</td>
+                <td>Uninitialized</td>
+            </tr>
+
+            <tr>
+                <td>TDZ</td>
+                <td>No</td>
+                <td>Yes</td>
+                <td>Yes</td>
+            </tr>
+
+            <tr>
+                <td>Re-declaration</td>
+                <td>Yes</td>
+                <td>No</td>
+                <td>No</td>
+            </tr>
+
+            <tr>
+                <td>Re-assignment</td>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>No</td>
+            </tr>
+        </tbody>
+    </table>
+    <b>Remember these three important points:</b>
+    <ul>
+        <li>var is hoisted and initialized with undefined.</li>
+        <li>let and const are hoisted but remain in the TDZ.</li>
+        <li>Function declarations are fully hoisted.</li>
+    </ul>
+    <script>
+        //Example 1
+        console.log(a);
+        var a = 10;
+        //Answer: undefined
+
+        //Example 2
+        console.log(a);
+        let a = 10;
+        //Answer: ReferenceError
+
+        //Example 3
+        console.log(a);
+        const a = 20;
+        //Answer: ReferenceError
+    </script>
+    <h2>Is var hoisted in JavaScript?</h2>
+    <p>Yes. Its declaration is hoisted and initialized with undefined.</p>
+
+    <h2>Are let and const hoisted?</h2>
+    <p>Yes. Their declarations are hoisted, but they remain in the Temporal Dead Zone (TDZ) until they are initialized.</p>
+
+    <h2>What is the Temporal Dead Zone (TDZ)?</h2>
+    <p>The TDZ is the time between the start of a block and the point where a variable is declared. Accessing a variable in the TDZ results in a ReferenceError.</p>
+    <script>
+        //Example 4
+        var a = 10;
+        console.log(a);
+        var a = 20;
+        console.log(a);
+        //Answer: 10, 20
+    </script>
+    <h2>Can we redeclare a var variable?</h2>
+    <p>Yes. var allows redeclaration within the same scope.</p>
+    <h2>Can we redeclare a let variable in the same scope?</h2>
+    <p>No. It throws a SyntaxError.</p>
+    <h2>Can we call a function before its declaration?</h2>
+    <p>Yes, with a function declaration.</p>
+    <script>
+        //Example 5
+        hello();
+        function hello() {
+            console.log("Hello");
+        }
+        //Answer: Hello
+
+        //Example 6
+        hello();
+        var hello = function() {
+            console.log("Hello");
+        };
+        //Answer: TypeError: hello is not a function
+    </script>
+    <h2>What is the difference between function declaration and function expression?</h2>
+    <p>Function declaration is fully hoisted.</p>
+    <p>Function expression is assigned to a variable, so only the variable declaration is hoisted according to its declaration type.</p>
+
+    <script>
+        //Example 7
+        console.log(test);
+        function test() {
+            return "Hello";
+        }
+        //Answer: The function itself is printed.
+
+        //Example 8
+        var test = function() {
+            return "Hello";
+        };
+        console.log(test());
+        //Answer: Hello
+    </script>
+    <h2>Are arrow functions hoisted?</h2>
+    <p>Arrow functions are not hoisted as function declarations. Their variable declarations follow var, let, or const rules.</p>
+    <script>
+        //Example 9
+        hello();
+
+        const hello = () => {
+            console.log("Hi");
+        };
+        //Answer: ReferenceError: Cannot access 'hello' before initialization
+    </script>
+    <h2>What happens when a function declaration and a variable have the same name?</h2>
+    <p>Function declarations and var declarations share function/global scope behavior. The exact result depends on declaration order and assignments.</p>
+    <script>
+        //example 10
+        console.log(foo);
+        var foo = function() {
+            console.log("Hello");
+        };
+        //Answer: undefined
+    </script>
+    <h2>Can function declarations be hoisted inside a block?</h2>
+    <p>Yes, but block-level function declaration behavior can vary in legacy or non-strict contexts. In modern strict-mode JavaScript, they are block-scoped.</p>
+    <script>
+        //Example 11
+        var a = 10;
+        function demo() {
+            console.log(a);
+        var a = 20;
+        }
+        demo();
+        //Answer: undefined
+
+        //Example 12
+        let a = 10;
+
+        function demo() {
+        console.log(a);
+        let a = 20;
+        }
+
+        demo();
+        //Answer: ReferenceError: Cannot access 'a' before initialization
+
+        //Example 13
+        console.log(typeof a);
+        var a = 10;
+        //Answer: undefined
+
+        //example 14
+        console.log(typeof a);
+        let a = 10;
+        //Answer: ReferenceError: Cannot access 'a' before initialization
+
+        //example 15
+        var x = 1;
+
+        function test() {
+            console.log(x);
+            var x = 2;
+        }
+
+        test();
+        //Answer: undefined
+
+        //example 16
+        var a = 10;
+
+        function test() {
+            a = 20;
+            console.log(a);
+        }
+
+        test();
+        console.log(a);
+        //Answer: 20, 20
+
+        //example 17
+        function test() {
+        console.log(a);
+        }
+
+        var a = 100;
+        test();
+        //Answer: 100
+
+        //example 18
+        var a = 10;
+
+        function test() {
+            var a = 20;
+            console.log(a);
+        }
+
+        test();
+        console.log(a);
+        //Answer: 20, 10
+
+        //example 19
+        console.log(a);
+        var a;
+        //answer: undefined
+
+        //example 20
+        {
+            console.log(a);
+            let a = 10;
+        }
+        //answer: ReferenceError: Cannot access 'a' before initialization
+        //example 21
+        var a = 10;
+        {
+            var a = 20;
+        }
+        console.log(a);
+        //answer: 20
+
+        //example 22
+        let a = 10;
+        {
+            let a = 20;
+        }
+        console.log(a);
+        //Answer: 10
+
+        //example 23
+        function test() {
+        console.log("A");
+        }
+
+        test();
+
+        function test() {
+        console.log("B");
+        }
+        //Answer: B
+
+        //example 24
+        var a = 10;
+
+        function a() {
+        return 20;
+        }
+
+        console.log(a);
+        //answer: 10
+
+        //example 25
+        console.log(a);
+
+        var a = 10;
+
+        function a() {
+            return 20;
+        }
+        //Answer:10
+
+        //example 26
+        console.log(a);
+
+        var a = 10;
+
+        function a() {
+        return 20;
+        }
+        //Answer: 10
+        //Explanation: The function declaration is initially available, but the assignment a = 10 replaces it before console.log() executes.
+    </script>
+    <p></p>
+    <script>
+        example 27
+        function test() {
+        console.log(a);
+        var a = 50;
+        console.log(a);
+        }
+
+        test();
+        Answer: undefined, 50
+
+        //example 28
+        let a = 10;
+
+        function test() {
+        console.log(a);
+        }
+
+        test();
+        //Answer: 10
+        //Example 29
+        var a = 10;
+
+        {
+        console.log(a);
+        let a = 20;
+        }
+        //Answer: ReferenceError: Cannot access 'a' before initialization
+        //The inner let a shadows the outer variable and is in its TDZ.
+
+        //Example: 30
+        console.log(typeof x);
+        var x = 100;
+        //Answer: undefined
+
+        //Example: 31
+        function test() {
+        var a = 10;
+        }
+        console.log(a);
+        //Answer: ReferenceError
+        //The variable is function-scoped, not globally accessible.
+
+        //Example: 31
+        var a = 10;
+        function test() {
+            console.log(a);
+            var a = 20;
+        }
+        test();
+        //Answer:undefined
+
+        //Example: 32
+        let x = 10;
+
+        function test() {
+            let x = 20;
+            console.log(x);
+        }
+
+        test();
+        console.log(x);
+        //Answer: 20, 10
+
+        //Example: 33
+        console.log(a);
+
+        function test() {
+            var a = 10;
+        }
+        //Answer: ReferenceError
+        //a is local to the function.
+
+        //Example: 34
+        test();
+        var test = function() {
+            console.log("Hello");
+        };
+
+        function test() {
+            console.log("JavaScript");
+        }
+        //Answer: JavaScript
+        //The function declaration is initialized during hoisting. The later assignment to var test has not executed yet.
+
+        //Example: 35
+        class Student {}
+
+        console.log(Student);
+        //Answer: The Student class is printed.
+
+        //Example: 36
+        console.log(Student);
+
+        class Student {}
+        //Answer: ReferenceError
+        //Class declarations are also subject to the TDZ.
+
+        //Example: 37
+        var x = 10;
+        function test(x) {
+            console.log(x);
+        }
+        test(20);
+        //Answer: 20
+        //Explanation: The function parameter has its own local binding.
+
+        //Example: 38
+        function test() {
+        console.log(a);
+        }
+
+        let a = 100;
+
+        test();
+        //Answer: 100
+        //Explanation: The function accesses the outer variable when it executes.
+
+        //Example 39
+        var a = 10;
+        function test() {
+            console.log(a);
+            let a = 20;
+        }
+        test();
+        //Answer: ReferenceError
+        //Explanation: The local let a shadows the global a and is in the TDZ when accessed.
+    </script>

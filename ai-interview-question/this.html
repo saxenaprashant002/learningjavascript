@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>This Keyword</title>
+</head>
+<body>
+        <pre><code>
+            console.log(this); // globalobject (window in browsers)
+        </code></pre>
+        <p>This keyword is working differenty in Strict Mode and Non-Strict Mode.</p>
+        <pre><code>
+            //Non-Strict Mode
+            function x() {
+                console.log(this);
+            }
+        </code></pre>
+        <p>this keywords inside the function the value depends on the Strict Mode and Non-Strict Mode.</p>
+        <p>this in non-Strict Mode (this substituation )</p>
+        <p>if the value of this keyword is undefined or null this will be replaced with global object only in non-strict mode</p>
+
+        <p>this keyword value depends on how the functio is called (window)</p>
+        <pre><code>
+        x(); // window object
+        window.x(); // window object
+        </code></pre>
+
+        <p><b>this keywords inside the object</b></p>
+        const obj = {
+            name: "Prashant",
+            age: 22,
+            getName: function() {
+                console.log(this);
+            }
+        };
+        console.log(obj.getName()); // obj
+        <pre><code>
+
+        <p>this keyword inside the nested arrow functions</p>
+        <pre><code>
+            const obj2 = {
+                a:20,
+                x: function(){
+                    //enclose lexical context of this keyword is obj2
+                    const y = () => {
+                        console.log(this);
+                    };
+                    y();
+                }
+            }
+            obj2.x(); // obj2
+        </code></pre>
+        <p>Lexical this: arrow functions don't get their own this. They use the this of the code around them.</p>
+        <p>Lexical analysis (lexer): the first step of compiling, where source code is split into tokens like keywords, names and operators.</p>
+
+        <p>Closure (lexical scope in action)</p>
+        <pre><code>
+            function makeCounter() {
+            let count = 0;            // defined here
+            return function () {
+            count++;                // uses count from where it was written
+            return count;
+            };
+            }
+
+            const counter = makeCounter();
+            counter(); // 1
+            counter(); // 2
+        </code></pre>
+        <p>The inner function still has count even after makeCounter() has finished, because it was defined inside that scope.</p>
+        <b>Lexical this with an arrow function</b>
+        <pre><code>
+            const user = {
+            name: 'Prashant',
+            greetLater() {
+            setTimeout(() => {
+            console.log(this.name); // 'Prashant': arrow uses greetLater's this
+            }, 1000);
+
+            setTimeout(function () {
+            console.log(this.name); // undefined: a regular function gets its own this
+            }, 1000);
+            }
+            };
+
+            user.greetLater();
+        </code></pre>
+        <b>React example: a useEffect callback or event handler uses the state values from the render where it was created. That's why you can get stale-state bugs:</b>
+        <pre><code>const [count, setCount] = useState(0);
+
+useEffect(() => {
+  const id = setInterval(() => {
+    console.log(count); // always 0: holds count from the first render
+  }, 1000);
+  return () => clearInterval(id);
+}, []);</code></pre>
+</body>
+</html>

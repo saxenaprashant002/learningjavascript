@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template literals</title>
+</head>
+<body>
+    <h2>Template literals</h2>
+    <p>Template literals are strings written with backticks (`) instead of quotes. They let you put variables and expressions inside a string, write strings across several lines, and pass a string through a custom function ("tagged templates"). They came in with ES6 (ES2015).</p>
+    <pre><code>
+        const name = "Prashant";
+        const olderwat = "Hellow, " + name + "!";
+        const newway = `Hellow, ${name}!`;
+
+        //////
+
+        `Total: ${price * qty}`
+        `Status: ${isActive ? "Active" : "Inactive"}`
+        `Upper: ${name.toUpperCase()}`
+        `Items: ${items.map(i => i.title).join(", ")}`
+
+    </code></pre>
+    <h2>Multi-line strings</h2>
+    <pre><code>
+        const htmlolderway = 
+            "<div>\n" +
+                "<p>Hi</p>\n" +
+            "<div>";
+
+            const htmlnewway = 
+            `<div>
+                <p>Hi</p>
+            </div>`;
+    </code></pre>
+    <h2>Nesting</h2>
+    <pre><code>
+            const list = `<ul>
+                ${users.map(u => '<li>${u.name}</li>').join("")}
+            </ul>`;
+    </code></pre>
+    <h2>Tagged templates (advanced, a favourite in interviews)</h2>
+    <p>A tag is a function you put directly in front of the template. JavaScript splits the template into its fixed text parts and its ${} values, then passes both to the function:</p>
+    <pre><code>
+        function highlight(strings, ...values) {
+        console.log(strings); // ["I am ", " and I know ", ""]
+        console.log(values);  // ["Prashant", "React"]
+        return strings.reduce((acc, str, i) =>
+        acc + str + (values[i] ? `<b>${values[i]}</b>` : ""), "");
+        }
+
+        highlight`I am ${"Prashant"} and I know ${"React"}`;
+        // "I am <b>Prashant</b> and I know <b>React</b>"
+    </code></pre>
+    <ul>
+        <li>strings.length is always values.length + 1</li>
+        <li>strings.raw holds the text before escape sequences are processed.</li>
+        <li>Real-world uses: styled-components, GraphQL gql, HTML sanitizing, i18n, SQL query builders.</li>
+    </ul>
+    <pre><code>
+        const Button = styled.button`
+  color: ${props => props.primary ? "white" : "blue"};
+`;
+    </code></pre>
+</body>
+</html>

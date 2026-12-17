@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow Functions</title>
+</head>
+<body>
+    <h1>Arrow Functions</h1>
+    <p>An arrow function is a shorter way to write a function in JavaScript (added in ES6). It also handles this differently from a regular function.</p>
+
+    Normal Function Example:
+    <pre><code>
+        function add(a, b) {
+            return a + b;
+        }
+        console.log(add(2, 3)); // Output: 5
+    </code></pre>
+
+    Arrow Function Example:
+    <pre><code>
+        Example 1:
+        const addexample = () = > {
+            return 2 + 3;
+        }
+        console.log(addexample()); // Output: 5
+
+        Example 2:
+        const addvalue = (a, b) => a+b;
+        console.log(addvalue(2, 3)); // Output: 5   
+
+        Example 3:
+        const xs = 10;
+        const subtracttwovalues = (xs) => xs * xs;
+        console.log(subtracttwovalues(xs)); // Output: 100
+
+        Example 4:
+        const greet = () => 'Hello, World!';
+        console.log(greet()); // Output: Hello, World!
+
+        Example 5:
+        const numbers = (a, b) =>{
+            const c = a + b;
+            return c; 
+        }
+        console.log(numbers(2, 3)); // Output: 5
+    </code></pre>
+    <pre><code>
+        Example: 6
+        const myobj = () => ({id: 1, name: 'John'});
+        console.log(myobj()); // Output: { id: 1, name: 'John' }
+    </code></pre>
+    <h2>How they differ from regular functions</h2>
+    <p>Lexical this: an arrow function has no this of its own. It uses the this from the code around it. This is why arrows work well for callbacks:</p>
+    <pre><code>
+        class timer {
+            count = 0;
+            start(){
+                setInterval(() => {
+                    this.count++;
+                }, 1000);
+            }
+        }
+    </code></pre>
+    <p>No arguments object: use rest parameters instead, like (...args) => args.length.</p>
+    <p>You can't use it as a constructor: calling new on an arrow function throws a TypeError.</p>
+    <p>No prototype property.</p>
+    <p>call, apply and bind can't change its this.</p>
+
+    <h2>As object methods that need this:</h2>
+    <pre><code>
+        const obj = {
+            name: 'Prashant Saxena',
+            sayName: () => this.name
+        };
+        console.log(obj.sayName()); // Output: undefined
+    </code></pre>
+    <p>As DOM event handlers that rely on this being the element.</p>
+    <p>As constructors, or anywhere you need arguments.</p>
+    <p>In React, arrow functions are the usual choice for components, event handlers and callbacks like map or filter. That's mostly because they're short and, in class components, because of how they handle this.</p>
+
+    <h2>The key one, this:</h2>
+    <pre><code>
+        const user() = {
+            name: 'Prashant Saxena',
+            normal() { console.log(this.name); }, // Output: Prashant Saxena
+            arrow: () => console.log(this.name), // Output: undefined
+            delayed() {
+                setTimeout(() => console.log(this.name), 1000); // Output: Prashant Saxena
+            }
+        };
+        </code></pre>
+        <p><b>Rule of thumb: use arrow functions for callbacks and short functions. Use normal functions for object methods, constructors, and anywhere you need a dynamic this or arguments.</b></p>
+
+        <h2>Output-based (most commonly asked)</h2>
+        <pre><code>
+            const obj = {
+                name: 'A',
+                regular() { return this.name; },
+                arrow: () => this.name,
+            };
+            console.log(obj.regular(), obj.arrow());
+        </code></pre>
+        <p>Output: A undefined</p>
+        <pre><code>
+            const obj = {
+                name: 'A',
+                greet() {
+                    return () => this.name;
+                },
+            };
+            console.log(obj.greet()());
+        </code></pre>
+        <p>Output: A</p>
+        <pre><code>
+            const fn = () => this;
+            console.log(fn.call({ x: 1 }));
+        </code></pre>
+        <p>Output: the outer this (window or undefined/{} in modules). call can't change an arrow's this.</p>
+        <pre><code>
+            const f = () => { a: 1 };
+            console.log(f());
+        </code></pre>
+        <p>Output: undefined. {} is read as a block and a: as a label.</p>
+        <pre><code>
+            function outer() {
+            const inner = () => arguments[0];
+            return inner(5);
+            }
+            console.log(outer(10));
+        </code></pre>
+        <p>The arrow uses arguments from outer.</p>
+        <pre><code>
+            const counter = {
+                count: 0,
+                start() {
+                setTimeout(function () { console.log(this.count); }, 0);
+                setTimeout(() => console.log(this.count), 0);
+                },
+            };
+            counter.start();
+        </code></pre>
+        <p>Output: undefined 0. The first function has its own this, the second uses the outer this.</p>
+
+        <h3><b>Scenario / React:</b></h3>
+        <b>When should you NOT use arrow functions?</b>
+        <p>Object methods, prototype methods, constructors, DOM event handlers that need this to be the element, and functions that need arguments.</p>
+        <b>Why are arrow functions used in React class components?</b>
+        <p>Class fields like handleClick = () => {} bind this automatically. That removes the need for this.handleClick = this.handleClick.bind(this) in the constructor.</p>
+        <b>Does onClick={() => handle(id)} cause performance issues?</b>
+        <p>A new function is created on every render. That can break memoization in child components wrapped in React.memo. The fix is useCallback, or passing data another way. It usually only matters in hot paths or large lists.</p>
+        <b>Can arrow functions be async or generators?</b>
+        <p>They can be async: async () => {}. They can't be generators, because =>* isn't valid syntax.</p>
+        <b>Do arrow functions have a name property?</b>
+        <p>Yes, when assigned to a variable it's inferred: const foo = () => {} gives foo.name === 'foo'.</p>
+</body>
+</html>
